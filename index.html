@@ -1,44 +1,171 @@
 <!DOCTYPE html>
-<html>
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Basit Oda</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burak Deveci | Developer</title>
     <style>
-        body { font-family: sans-serif; text-align: center; background: #f0f2f5; }
-        #oda { border: 2px solid #333; width: 300px; margin: 20px auto; padding: 20px; background: white; border-radius: 15px; }
-        .oyuncu { background: #e1ffc7; margin: 5px; padding: 10px; border-radius: 5px; }
+        /* CSS TASARIMI */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace; /* Yazılımcı temasına uygun font */
+            background-color: #0d1117; /* GitHub koyu modu rengi */
+            color: #c9d1d9;
+            line-height: 1.6;
+        }
+
+        /* Navigasyon */
+        nav {
+            background-color: #161b22;
+            padding: 1rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #30363d;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #58a6ff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #8b949e;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #58a6ff;
+        }
+
+        /* Ana Giriş (Hero) */
+        header {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle, #161b22 0%, #0d1117 100%);
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: #f0f6fc;
+            margin-bottom: 10px;
+        }
+
+        .typing-text {
+            font-size: 1.5rem;
+            color: #7ee787; /* Terminal yeşili */
+            border-right: 3px solid;
+            width: fit-content;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3.5s steps(30, end), blink .75s step-end infinite;
+        }
+
+        /* Yazma Animasyonu */
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: #7ee787; }
+        }
+
+        /* Hakkımda Bölümü */
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: #161b22;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #30363d;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            color: #58a6ff;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #30363d;
+            display: inline-block;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 25px;
+            background-color: #238636; /* GitHub yeşil butonu */
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #2ea043;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.8rem;
+            color: #8b949e;
+        }
     </style>
 </head>
 <body>
 
-    <h1>Sesli Oda Taslağı</h1>
-    
-    <div id="oda">
-        <h3>İçeridekiler</h3>
-        <div id="liste">
-            <p>Henüz kimse yok...</p>
+    <nav>
+        <div class="logo">&lt; BurakDeveci /&gt;</div>
+        <ul>
+            <li><a href="#about">Hakkımda</a></li>
+            <li><a href="#skills">Yetenekler</a></li>
+            <li><a href="mailto:email@adresin.com">İletişim</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Burak Deveci</h1>
+        <div class="typing-text">Full-Stack Geliştirici & Problem Çözücü</div>
+        <a href="#about" class="btn">Beni Tanı</a>
+    </header>
+
+    <div class="container" id="about">
+        <div class="card">
+            <h2>$ whoami</h2>
+            <p>Merhaba! Ben Burak. Yazılım dünyasında temiz kod yazmayı ve modern web teknolojileriyle projeler üretmeyi seviyorum.</p>
+            <p style="margin-top: 10px;">Şu an üzerinde çalıştığım diller: HTML, CSS, JavaScript ve Python.</p>
         </div>
     </div>
 
-    <input type="text" id="isimInput" placeholder="Adını yaz...">
-    <button onclick="katil()">Odaya Gir</button>
-
-    <script>
-        function katil() {
-            let isim = document.getElementById('isimInput').value;
-            if(isim) {
-                let liste = document.getElementById('liste');
-                // Eğer ilk kişi giriyorsa "henüz kimse yok" yazısını sil
-                if(liste.innerHTML.includes("Henüz")) liste.innerHTML = "";
-                
-                // Yeni bir oyuncu kutusu oluştur
-                liste.innerHTML += <div class="oyuncu">🟢 ${isim}</div>;
-                document.getElementById('isimInput').value = ""; // Kutuyu temizle
-            } else {
-                alert("Lütfen bir isim yaz!");
-            }
-        }
-    </script>
+    <footer>
+        <p>© 2026 Burak Deveci | Kod ile inşa edildi.</p>
+    </footer>
 
 </body>
 </html>
